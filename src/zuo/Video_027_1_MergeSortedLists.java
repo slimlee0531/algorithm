@@ -27,16 +27,19 @@ public class Video_027_1_MergeSortedLists {
         // 先弹出一个节点，做总头部
         ListNode head = heap.poll();
         ListNode pre = head;
+        ListNode cur = null;
+
+        // 添加刚弹出来的下一个结点
         if (pre.next != null) {
             heap.add(pre.next);
         }
         while (!heap.isEmpty()) {
-            ListNode cur = heap.poll();
-            pre.next = cur;
-            pre = cur;
+            cur = heap.poll();
             if (cur.next != null) {
                 heap.add(cur.next);
             }
+            pre.next = cur;
+            pre = cur;
         }
         return head;
     }
